@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4 Terminal Upgrades – Install Guide | TechBabe Codes</title>
+<meta name="description" content="Install fzf, zoxide, bat and lazydocker on Mac or Ubuntu in a few copy-paste commands.">
+<style>
+  :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#3fb950;--code:#010409}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  main{max-width:640px;margin:0 auto;padding:28px 18px 60px}
+  h1{font-size:26px;line-height:1.2;margin:0 0 6px}
+  .sub{color:var(--muted);margin:0 0 22px}
+  .tabs{display:flex;gap:8px;margin:0 0 18px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2}
+  .tab{flex:1;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-size:16px;font-weight:600;cursor:pointer}
+  .tab.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .panel{display:none}.panel.on{display:block}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px}
+  .step h2{font-size:17px;margin:0 0 4px}
+  .step p{margin:0 0 10px;color:var(--muted);font-size:15px}
+  .num{display:inline-block;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#0d1117;text-align:center;font-size:14px;line-height:24px;margin-right:6px}
+  .code{position:relative;background:var(--code);border:1px solid var(--line);border-radius:8px}
+  pre{margin:0;padding:14px 14px 14px 14px;padding-right:84px;overflow-x:auto;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#7ee787;white-space:pre}
+  .copy{position:absolute;top:8px;right:8px;padding:7px 12px;border-radius:7px;border:1px solid var(--line);background:#21262d;color:var(--text);font-size:13px;font-weight:600;cursor:pointer}
+  .copy.ok{background:var(--accent);color:#0d1117;border-color:var(--accent)}
+  .tools{display:grid;gap:10px;margin:26px 0 0}
+  .tool{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .tool b{font-family:ui-monospace,Menlo,monospace;color:#7ee787}
+  .tool span{color:var(--muted);font-size:15px}
+  .note{color:var(--muted);font-size:14px;margin:6px 0 0}
+  a{color:#58a6ff}
+  footer{margin-top:30px;color:var(--muted);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <h1>4 Terminal Upgrades ⚡</h1>
+  <p class="sub">fzf · zoxide · bat · lazydocker. Pick your system, tap <b>Copy</b>, paste into your terminal.</p>
+
+  <div class="tabs">
+    <button class="tab on" data-t="mac">🍎 Mac</button>
+    <button class="tab" data-t="linux">🐧 Ubuntu / Debian</button>
+  </div>
+
+  <section class="panel on" id="mac">
+    <div class="step">
+      <h2><span class="num">1</span>Install all 4 tools</h2>
+      <p>Needs <a href="https://brew.sh" target="_blank" rel="noopener">Homebrew</a>.</p>
+      <div class="code"><pre>brew install fzf zoxide bat lazydocker</pre><button class="copy">Copy</button></div>
+    </div>
+    <div class="step">
+      <h2><span class="num">2</span>Turn on fzf + zoxide</h2>
+      <p>Adds 2 lines to the end of your ~/.zshrc.</p>
+      <div class="code"><pre>echo 'source &lt;(fzf --zsh)' &gt;&gt; ~/.zshrc
+echo 'eval "$(zoxide init zsh)"' &gt;&gt; ~/.zshrc</pre><button class="copy">Copy</button></div>
+    </div>
+    <div class="step">
+      <h2><span class="num">3</span>Reload your terminal</h2>
+      <div class="code"><pre>source ~/.zshrc</pre><button class="copy">Copy</button></div>
+    </div>
+  </section>
+
+  <section class="panel" id="linux">
+    <div class="step">
+      <h2><span class="num">1</span>Install fzf, bat, zoxide</h2>
+      <p>On Ubuntu, bat runs as <b>batcat</b>.</p>
+      <div class="code"><pre>sudo apt update && sudo apt install -y fzf bat zoxide</pre><button class="copy">Copy</button></div>
+    </div>
+    <div class="step">
+      <h2><span class="num">2</span>Turn on fzf + zoxide</h2>
+      <p>Adds 2 lines to the end of your ~/.bashrc.</p>
+      <div class="code"><pre>echo 'source /usr/share/doc/fzf/examples/key-bindings.bash' &gt;&gt; ~/.bashrc
+echo 'eval "$(zoxide init bash)"' &gt;&gt; ~/.bashrc</pre><button class="copy">Copy</button></div>
+    </div>
+    <div class="step">
+      <h2><span class="num">3</span>Reload your terminal</h2>
+      <div class="code"><pre>source ~/.bashrc</pre><button class="copy">Copy</button></div>
+    </div>
+    <div class="step">
+      <h2><span class="num">4</span>Install lazydocker</h2>
+      <p>Not on apt. Official install script (needs Docker).</p>
+      <div class="code"><pre>curl https://raw.githubusercontent.com/jesseduffield/lazydocker/master/scripts/install_update_linux.sh | bash</pre><button class="copy">Copy</button></div>
+      <p class="note">More options: <a href="https://github.com/jesseduffield/lazydocker" target="_blank" rel="noopener">github.com/jesseduffield/lazydocker</a></p>
+    </div>
+  </section>
+
+  <div class="tools">
+    <div class="tool"><b>fzf</b> <span>· press Ctrl+R to fuzzy-search your command history</span></div>
+    <div class="tool"><b>zoxide</b> <span>· type <b>z proj</b> to jump to any folder you've visited</span></div>
+    <div class="tool"><b>bat</b> <span>· cat with syntax highlighting and git changes</span></div>
+    <div class="tool"><b>lazydocker</b> <span>· manage containers and live logs in one screen (needs Docker 🐳)</span></div>
+  </div>
+
+  <footer>Made by TechBabe Codes 💛</footer>
+</main>
+<script>
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab,.panel').forEach(e=>e.classList.remove('on'));
+  t.classList.add('on');document.getElementById(t.dataset.t).classList.add('on');
+});
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{
+  const txt=b.previousElementSibling.innerText;
+  try{await navigator.clipboard.writeText(txt)}catch(e){
+    const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();
+  }
+  b.textContent='Copied ✓';b.classList.add('ok');
+  setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1600);
+});
+</script>
+</body>
+</html>
